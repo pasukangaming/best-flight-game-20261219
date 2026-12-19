@@ -1,0 +1,75 @@
+/* Gale Courier — sunset post-office theme. No external assets. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#fff7ea;--dim:#ffd9a8;--gold:#ffc94d;--ember:#ff7a3c;--teal:#37e0c8;
+  --panel:rgba(16,24,48,.82);--panel2:rgba(24,34,66,.9);--line:rgba(255,201,77,.45);
+}
+html,body{height:100%;background:#0b1026;overflow:hidden}
+body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 0%,#1c2a55 0%,#0b1026 70%)}
+canvas#sky{width:min(100vw,177.78vh);height:min(100vh,56.25vw);display:block;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.screen{position:absolute;inset:0;display:grid;place-items:center;padding:2vmin;z-index:5}
+.hidden{display:none!important}
+
+/* ---------- title ---------- */
+.title-card{text-align:center;max-width:880px;width:100%;padding:2.2vmin 3vmin;
+  background:linear-gradient(180deg,rgba(13,20,44,.55),rgba(13,20,44,.78));
+  border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(3px);
+  box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.kicker{letter-spacing:.34em;font-size:clamp(10px,1.5vmin,14px);color:var(--gold);font-weight:700}
+.kicker.red{color:#ff8a7a}
+h1{font-size:clamp(44px,10.5vmin,104px);line-height:.92;font-weight:900;letter-spacing:.06em;
+  color:#fff;text-shadow:0 4px 0 #b34a1e,0 10px 34px rgba(255,122,60,.55)}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.tagline{margin:1.2vmin 0 1.8vmin;font-size:clamp(13px,2vmin,18px);color:var(--dim);line-height:1.45}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vmin;margin-bottom:1.6vmin}
+.course{text-align:left;cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:1.4vmin 1.6vmin;transition:transform .12s,border-color .12s,background .12s;font:inherit}
+.course:hover{transform:translateY(-2px)}
+.course.on{border-color:var(--gold);background:var(--panel2);box-shadow:0 0 0 1px var(--gold),0 12px 30px rgba(0,0,0,.4)}
+.course .no{font-size:11px;letter-spacing:.25em;color:var(--teal);font-weight:800}
+.course h3{font-size:clamp(15px,2.3vmin,21px);margin:.3vmin 0}
+.course p{font-size:clamp(11px,1.6vmin,13.5px);color:var(--dim);line-height:1.4}
+.course .meta{margin-top:.8vmin;font-size:clamp(11px,1.6vmin,13px);color:var(--gold);font-weight:700}
+.row{display:flex;gap:1vmin;justify-content:center;flex-wrap:wrap;margin-bottom:1.6vmin}
+.seg{display:flex;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-weight:700;font-size:clamp(12px,1.8vmin,15px);color:var(--dim);background:transparent;border:0;
+  border-radius:999px;padding:.7vmin 1.8vmin;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,var(--gold),var(--ember));color:#33180a}
+button.ghost{font:inherit;font-weight:700;font-size:clamp(12px,1.8vmin,15px);color:var(--ink);cursor:pointer;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.7vmin 1.8vmin}
+button.ghost:hover{border-color:var(--gold);color:var(--gold)}
+button.ghost.wide{display:block;width:100%;margin-top:1vmin;border-radius:12px;padding:1.1vmin}
+button.big{font:inherit;font-weight:900;letter-spacing:.12em;cursor:pointer;color:#33180a;border:0;border-radius:999px;
+  font-size:clamp(17px,2.8vmin,25px);padding:1.5vmin 5.5vmin;
+  background:linear-gradient(180deg,#ffd97a,var(--gold) 45%,var(--ember));
+  box-shadow:0 10px 0 #9c3f16,0 22px 44px rgba(255,122,60,.45);transition:transform .1s,box-shadow .1s}
+button.big:hover{transform:translateY(-2px);box-shadow:0 12px 0 #9c3f16,0 26px 50px rgba(255,122,60,.55)}
+button.big:active{transform:translateY(6px);box-shadow:0 4px 0 #9c3f16}
+button.big.small{font-size:clamp(15px,2.3vmin,20px);padding:1.2vmin 4vmin;display:block;width:100%}
+.best{margin-top:1.4vmin;color:var(--teal);font-weight:700;font-size:clamp(12px,1.8vmin,15px)}
+.keys-hint{margin-top:.8vmin;color:rgba(255,247,234,.75);font-size:clamp(11px,1.6vmin,13.5px)}
+kbd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-bottom-width:3px;
+  border-radius:6px;padding:0 .45em;font-family:inherit;font-size:.92em;font-weight:700}
+
+/* ---------- panels ---------- */
+.panel{max-width:640px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:20px;
+  padding:3vmin 3.4vmin;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.panel.center{text-align:center;max-width:560px}
+.panel h2{font-size:clamp(26px,4.6vmin,42px);font-weight:900;margin:.6vmin 0 1vmin}
+.panel.win{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 30px 90px rgba(0,0,0,.6)}
+.panel.loss{border-color:#ff7a5c;box-shadow:0 0 0 1px #ff7a5c,0 30px 90px rgba(0,0,0,.6)}
+.stars{font-size:clamp(30px,5.5vmin,50px);color:var(--gold);letter-spacing:.18em;text-shadow:0 4px 24px rgba(255,201,77,.7)}
+.stats{white-space:pre-line;line-height:1.65;font-size:clamp(14px,2.1vmin,18px);color:var(--dim);margin:1.2vmin 0 2vmin}
+.stats b{color:var(--ink)}
+#howto{position:absolute;z-index:6}
+#howto ul{margin:1vmin 0 2vmin 1.2em;line-height:1.55;font-size:clamp(13px,1.9vmin,16px);color:var(--dim)}
+#howto li{margin-bottom:.9vmin}
+#howto b{color:var(--ink)}
+
+/* ---------- toast ---------- */
+#toast{position:absolute;left:50%;top:16%;transform:translateX(-50%);z-index:7;pointer-events:none;
+  font-weight:900;font-size:clamp(20px,3.6vmin,34px);letter-spacing:.06em;color:#fff;text-align:center;
+  text-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 30px rgba(0,0,0,.6);transition:opacity .25s}
+#toast small{display:block;font-size:.52em;color:var(--gold);letter-spacing:.2em;margin-top:.3em}
+@media (max-width:640px){.courses{grid-template-columns:1fr}.title-card{overflow:auto;max-height:96vh}}

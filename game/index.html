@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gale Courier — Rings of the Ember Archipelago</title>
+<meta name="description" content="A browser flight game: thread glowing sky-rings, dodge mines and island peaks, and deliver the Ember Post before the storm clock runs out.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="720" aria-label="Gale Courier flight view"></canvas>
+
+  <!-- ============ TITLE ============ -->
+  <section id="screen-title" class="screen">
+    <div class="title-card">
+      <p class="kicker">✦ THE EMBER POST · SKY MAIL SERVICE ✦</p>
+      <h1>GALE<br><span>COURIER</span></h1>
+      <p class="tagline">Thread the sky-rings of the Ember Archipelago.<br>
+      Dodge mines, ride the crosswind, deliver the mail before the storm clock dies.</p>
+
+      <div class="courses" id="course-cards" role="group" aria-label="Choose a course"></div>
+
+      <div class="row">
+        <div class="seg" id="difficulty" role="group" aria-label="Difficulty">
+          <button data-diff="cadet">🌱 Cadet</button>
+          <button data-diff="pilot" class="on">🧭 Pilot</button>
+          <button data-diff="ace">🔥 Ace</button>
+        </div>
+        <button id="btn-how" class="ghost">? How to fly</button>
+        <button id="btn-sound" class="ghost">🔊 Sound on</button>
+      </div>
+
+      <button id="btn-start" class="big">▶ &nbsp;TAKE OFF</button>
+      <p class="best" id="best-line">Best score —</p>
+      <p class="keys-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows pitch &amp; roll ·
+        <kbd>Shift</kbd>/<kbd>Ctrl</kbd> throttle · <kbd>Space</kbd> boost · mouse steers too ·
+        <kbd>P</kbd> pause · <kbd>M</kbd> mute</p>
+    </div>
+
+    <div id="howto" class="panel hidden" role="dialog" aria-label="How to fly">
+      <h2>How to fly</h2>
+      <ul>
+        <li><b>Objective</b> — fly through each glowing ring <i>in order</i> (the gold one is next), then dive through the delivery beacon to finish the course. Clear all three courses to win the campaign.</li>
+        <li><b>Pitch &amp; roll</b> — <kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> climb &amp; dive; <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> bank into turns. Moving the mouse also steers; hold the mouse button to boost.</li>
+        <li><b>Throttle</b> — <kbd>Shift</kbd> / <kbd>+</kbd> faster, <kbd>Ctrl</kbd> / <kbd>−</kbd> slower. Climbing bleeds speed; dive to regain it. Too slow while nose-up = <b>stall</b>.</li>
+        <li><b>Boost</b> — <kbd>Space</kbd> burns the boost tank. Threading a ring dead-centre refills it and builds your combo multiplier.</li>
+        <li><b>Hazards</b> — sky-mines, lighthouse towers and island peaks chew your hull. Crosswind pushes you sideways (watch the wind readout). Green canisters refuel, orange crates are bonus cargo, wrenches patch the hull.</li>
+        <li><b>Clock &amp; fuel</b> — if either runs dry over the sea, the mail goes down with you.</li>
+      </ul>
+      <button id="btn-how-close" class="big small">Got it — back</button>
+    </div>
+  </section>
+
+  <!-- ============ PAUSE ============ -->
+  <section id="screen-pause" class="screen hidden">
+    <div class="panel center">
+      <h2>⏸ Holding pattern</h2>
+      <p id="pause-stats" class="stats"></p>
+      <button id="btn-resume" class="big small">▶ Resume flight</button>
+      <button id="btn-restart" class="ghost wide">↻ Restart course</button>
+      <button id="btn-quit" class="ghost wide">⌂ Back to title</button>
+    </div>
+  </section>
+
+  <!-- ============ COURSE CLEAR / WIN ============ -->
+  <section id="screen-win" class="screen hidden">
+    <div class="panel center win">
+      <p class="kicker" id="win-kicker">DELIVERY COMPLETE</p>
+      <h2 id="win-title">📬 Mail delivered!</h2>
+      <p id="win-stars" class="stars">★★★</p>
+      <p id="win-stats" class="stats"></p>
+      <button id="btn-next" class="big small">▶ Next course</button>
+      <button id="btn-win-title" class="ghost wide">⌂ Back to title</button>
+    </div>
+  </section>
+
+  <!-- ============ LOSS ============ -->
+  <section id="screen-loss" class="screen hidden">
+    <div class="panel center loss">
+      <p class="kicker red">SIGNAL LOST</p>
+      <h2 id="loss-title">💥 Down in the drink</h2>
+      <p id="loss-reason" class="tagline"></p>
+      <p id="loss-stats" class="stats"></p>
+      <button id="btn-retry" class="big small">↻ Fly it again</button>
+      <button id="btn-loss-title" class="ghost wide">⌂ Back to title</button>
+    </div>
+  </section>
+
+  <div id="toast" class="hidden" aria-live="polite"></div>
+</main>
+<script src="src/world.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

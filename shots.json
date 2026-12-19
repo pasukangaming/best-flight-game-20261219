@@ -1,0 +1,1 @@
+{"shots":[{"file":"screenshots/1-flight.jpg","url":"game/index.html?shot=play","waitMs":900},{"file":"screenshots/2-title.jpg","url":"game/index.html?shot=title","waitMs":900},{"file":"screenshots/3-win.jpg","url":"game/index.html?shot=win","waitMs":900},{"file":"screenshots/4-loss.jpg","url":"game/index.html?shot=loss","waitMs":900}],"viewport":{"height":720,"width":1280}}
